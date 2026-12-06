@@ -38,6 +38,18 @@ func TestEncodeName(t *testing.T) {
 			testErrors:  false,
 		},
 		{
+			testName:    "longest label",
+			testInput:   strings.Repeat("a", 63) + ".com",
+			testExpects: "\x3f" + strings.Repeat("a", 63) + "\x03com\x00",
+			testErrors:  false,
+		},
+		{
+			testName:    "longest name",
+			testInput:   strings.Repeat("a.", 127),
+			testExpects: strings.Repeat("\x01a", 127) + "\x00",
+			testErrors:  false,
+		},
+		{
 			testName:    "empty string",
 			testInput:   "",
 			testExpects: "",
@@ -50,13 +62,13 @@ func TestEncodeName(t *testing.T) {
 			testErrors:  true,
 		},
 		{
-			testName:    "long label",
+			testName:    "overlong label",
 			testInput:   strings.Repeat("a", 64),
 			testExpects: "",
 			testErrors:  true,
 		},
 		{
-			testName:    "long name",
+			testName:    "overlong name",
 			testInput:   strings.Repeat("a.", 128),
 			testExpects: "",
 			testErrors:  true,
