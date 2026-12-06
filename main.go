@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"net"
+	"strings"
 )
 
 // can I use bools as 1bits?
@@ -33,24 +34,23 @@ type DNSQ struct {
 	Qclass uint16
 }
 
-func encodeName(name string) byte {
-	var out byte
-	var count byte
+func encodeName(name string) []byte {
+	var out []byte
 
-	for i := range name {
-		if name[i] == '.' {
-			out += '\x00' + count
-			count = 0
-		} else {
-			out += name[i]
-			count++
-		}
+	labels := strings.Split(name, ".")
+
+	for i := 0; i < len(labels); i++ {
+		out = append(out, byte(len(labels[i])))
+		out = append(out, labels[i]...)
 	}
 
-	return out + '\x00'
+	out = append(out, 0x00)
+
+	return out
 }
 
 // types? https://www.rfc-editor.org/info/rfc1035/#section-3.2.2
+/*
 func NewQ(name string) *DNSQ {
 	return &DNSQ{
 		Qname:  encodeName(name),
@@ -58,6 +58,7 @@ func NewQ(name string) *DNSQ {
 		Qclass: 0x0001,
 	}
 }
+*/
 
 func main() {
 	conn, err := net.Dial("udp", "1.1.1.1:53")
