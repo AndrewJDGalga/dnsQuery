@@ -34,10 +34,18 @@ type DNSQ struct {
 	Qclass uint16
 }
 
-func encodeName(name string) []byte {
+func encodeName(name string) ([]byte, error) {
+	if len(name) == 0 {
+		return nil, fmt.Errorf("Encoded recieved empty string.")
+	}
+	if name == "." {
+		return []byte("\x00"), nil
+	}
+	trimmed := strings.TrimSuffix(name, ".")
+
 	var out []byte
 
-	labels := strings.Split(name, ".")
+	labels := strings.Split(trimmed, ".")
 
 	for i := 0; i < len(labels); i++ {
 		out = append(out, byte(len(labels[i])))
@@ -46,7 +54,7 @@ func encodeName(name string) []byte {
 
 	out = append(out, 0x00)
 
-	return out
+	return out, nil
 }
 
 // types? https://www.rfc-editor.org/info/rfc1035/#section-3.2.2

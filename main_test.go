@@ -22,17 +22,26 @@ func TestEncodeName(t *testing.T) {
 			testExpects: "\x09localhost\x00",
 		},
 		{
-			testName:    "empty string",
-			testInput:   "",
+			testName:    "root only",
+			testInput:   ".",
 			testExpects: "\x00",
 		},
+		/*
+			{
+				testName:    "empty string",
+				testInput:   "",
+				testExpects: "\x00",
+			},*/
 	}
 
 	for _, single := range battery {
 		t.Run(
 			single.testName,
 			func(t *testing.T) {
-				res := encodeName(single.testInput)
+				res, err := encodeName(single.testInput)
+				if err != nil {
+					t.Errorf("Unexpected error: %s", err)
+				}
 				if !bytes.Equal(res, []byte(single.testExpects)) {
 					t.Errorf("Expected: %q\nGot: %q\n", single.testExpects, res)
 				}
