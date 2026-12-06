@@ -16,6 +16,11 @@ func TestEncodeName(t *testing.T) {
 			testInput:   "www.example.com",
 			testExpects: "\x03www\x07example\x03com\x00",
 		},
+		{
+			testName:    "single word",
+			testInput:   "localhost",
+			testExpects: "\x09localhost\x00",
+		},
 	}
 
 	for _, single := range battery {
@@ -29,14 +34,3 @@ func TestEncodeName(t *testing.T) {
 			})
 	}
 }
-
-/*
-func TestEncodeNameExampleCom(t *testing.T) {
-	unknown := encodeName("www.example.com")
-	correct := "\x03www\x07example\x03com\x00"
-
-	if !bytes.Equal(unknown, []byte(correct)) {
-		t.Errorf("Expected: %q\nGot: %q\n", correct, unknown)
-	}
-}
-*/
