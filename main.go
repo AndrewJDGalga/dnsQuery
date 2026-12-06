@@ -1,7 +1,6 @@
 package main
 
 import (
-	"errors"
 	"fmt"
 	"net"
 	"strings"
@@ -37,7 +36,7 @@ type DNSQ struct {
 
 func encodeName(name string) ([]byte, error) {
 	if len(name) == 0 {
-		return nil, errors.New("Encoded recieved empty string.")
+		return nil, fmt.Errorf("encodeName recieved empty string.")
 	}
 	if name == "." {
 		return []byte{0x00}, nil
@@ -49,9 +48,16 @@ func encodeName(name string) ([]byte, error) {
 
 	labels := strings.Split(trimmed, ".")
 
-	for i := 0; i < len(labels); i++ {
-		out = append(out, byte(len(labels[i])))
-		out = append(out, labels[i]...)
+	for _, label := range labels {
+		if len(label) == 0 {
+			return nil, fmt.Errorf("encodeName recieved invalid name: %s", label)
+		}
+		if len(label) > 63 {
+			return nil, fmt.Errorf("Label %s is %d characters long, and the limit is 63 characters", label, len(label))
+		}
+
+		out = append(out, byte(len(label)))
+		out = append(out, label...)
 	}
 
 	out = append(out, 0x00)
