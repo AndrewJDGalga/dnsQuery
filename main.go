@@ -38,9 +38,6 @@ func encodeName(name string) ([]byte, error) {
 	if len(name) == 0 {
 		return nil, fmt.Errorf("encodeName: Empty string.")
 	}
-	if len(name) > 255 {
-		return nil, fmt.Errorf("encodedName: Name is %d characters long, and the limit is 255 characters", len(name))
-	}
 	if name == "." {
 		return []byte{0x00}, nil
 	}
@@ -64,6 +61,10 @@ func encodeName(name string) ([]byte, error) {
 	}
 
 	out = append(out, 0x00)
+
+	if len(out) > 255 {
+		return nil, fmt.Errorf("encodedName: Output will be %d characters long, and the limit is 255 characters", len(out))
+	}
 
 	return out, nil
 }

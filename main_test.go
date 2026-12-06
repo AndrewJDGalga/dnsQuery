@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"strings"
 	"testing"
 )
 
@@ -50,13 +51,13 @@ func TestEncodeName(t *testing.T) {
 		},
 		{
 			testName:    "long label",
-			testInput:   "localhost-as-in-my-local-network-and-not-yours-too-bad-so-sad-anyway-do-you-want-to-talk-about-it.com",
+			testInput:   strings.Repeat("a", 64),
 			testExpects: "",
 			testErrors:  true,
 		},
 		{
 			testName:    "long name",
-			testInput:   "longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong.com",
+			testInput:   strings.Repeat("a.", 128),
 			testExpects: "",
 			testErrors:  true,
 		},
