@@ -54,6 +54,12 @@ func TestEncodeName(t *testing.T) {
 			testExpects: "",
 			testErrors:  true,
 		},
+		{
+			testName:    "long name",
+			testInput:   "longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong.com",
+			testExpects: "",
+			testErrors:  true,
+		},
 	}
 
 	for _, single := range battery {

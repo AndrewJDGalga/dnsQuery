@@ -36,7 +36,10 @@ type DNSQ struct {
 
 func encodeName(name string) ([]byte, error) {
 	if len(name) == 0 {
-		return nil, fmt.Errorf("encodeName recieved empty string.")
+		return nil, fmt.Errorf("encodeName: Empty string.")
+	}
+	if len(name) > 255 {
+		return nil, fmt.Errorf("encodedName: Name is %d characters long, and the limit is 255 characters", len(name))
 	}
 	if name == "." {
 		return []byte{0x00}, nil
@@ -50,10 +53,10 @@ func encodeName(name string) ([]byte, error) {
 
 	for _, label := range labels {
 		if len(label) == 0 {
-			return nil, fmt.Errorf("encodeName recieved invalid name: %s", label)
+			return nil, fmt.Errorf("encodeName: Invalid name: %s", label)
 		}
 		if len(label) > 63 {
-			return nil, fmt.Errorf("Label %s is %d characters long, and the limit is 63 characters", label, len(label))
+			return nil, fmt.Errorf("encodedName: Label %s is %d characters long, and the limit is 63 characters", label, len(label))
 		}
 
 		out = append(out, byte(len(label)))
