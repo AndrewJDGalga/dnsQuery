@@ -21,6 +21,11 @@ func TestEncodeName(t *testing.T) {
 			testInput:   "localhost",
 			testExpects: "\x09localhost\x00",
 		},
+		{
+			testName:    "empty string",
+			testInput:   "",
+			testExpects: "\x00",
+		},
 	}
 
 	for _, single := range battery {
