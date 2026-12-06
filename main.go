@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"net"
 	"strings"
@@ -36,11 +37,12 @@ type DNSQ struct {
 
 func encodeName(name string) ([]byte, error) {
 	if len(name) == 0 {
-		return nil, fmt.Errorf("Encoded recieved empty string.")
+		return nil, errors.New("Encoded recieved empty string.")
 	}
 	if name == "." {
-		return []byte("\x00"), nil
+		return []byte{0x00}, nil
 	}
+	//root on end should be valid
 	trimmed := strings.TrimSuffix(name, ".")
 
 	var out []byte
