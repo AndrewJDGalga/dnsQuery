@@ -27,6 +27,38 @@ type DNSHead struct {
 	Arcount uint16
 }
 
+type DNSQ struct {
+	Qname  string
+	Qtype  uint16 //2 octect = 2bytes = uint16
+	Qclass uint16
+}
+
+func encodeName(name string) byte {
+	var out byte
+	var count byte
+
+	for i := range name {
+		if name[i] == '.' {
+			out += '\x00' + count
+			count = 0
+		} else {
+			out += name[i]
+			count++
+		}
+	}
+
+	return out + '\x00'
+}
+
+// types? https://www.rfc-editor.org/info/rfc1035/#section-3.2.2
+func NewQ(name string) *DNSQ {
+	return &DNSQ{
+		Qname:  encodeName(name),
+		Qtype:  0x0001, //TODO --why these values?!
+		Qclass: 0x0001,
+	}
+}
+
 func main() {
 	conn, err := net.Dial("udp", "1.1.1.1:53")
 	if err != nil {
