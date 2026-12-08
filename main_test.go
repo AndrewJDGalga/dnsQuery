@@ -50,6 +50,12 @@ func TestEncodeName(t *testing.T) {
 			testErrors:  false,
 		},
 		{
+			testName:    "tiny labels",
+			testInput:   "a.b.c",
+			testExpects: "\x01a\x01b\x01c\x00",
+			testErrors:  false,
+		},
+		{
 			testName:    "empty string",
 			testInput:   "",
 			testExpects: "",
