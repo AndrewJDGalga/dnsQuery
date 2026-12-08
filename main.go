@@ -20,7 +20,7 @@ type DNSHeadFlags struct {
 
 // https://www.rfc-editor.org/info/rfc1035/#section-4.1.1
 type DNSHead struct {
-	Id      int16 //unclear if unsigned?
+	Id      uint16
 	Flags   DNSHeadFlags
 	Qdcount uint16
 	Ancount uint16
@@ -29,7 +29,7 @@ type DNSHead struct {
 }
 
 type DNSQ struct {
-	Qname  string
+	Qname  []byte
 	Qtype  uint16 //2 octect = 2bytes = uint16
 	Qclass uint16
 }
@@ -70,15 +70,18 @@ func encodeName(name string) ([]byte, error) {
 }
 
 // types? https://www.rfc-editor.org/info/rfc1035/#section-3.2.2
-/*
-func NewQ(name string) *DNSQ {
-	return &DNSQ{
-		Qname:  encodeName(name),
-		Qtype:  0x0001, //TODO --why these values?!
-		Qclass: 0x0001,
+func NewQ(name string) (*DNSQ, error) {
+	coded, err := encodeName(name)
+	if err != nil {
+		return nil, err
 	}
+
+	return &DNSQ{
+		Qname:  coded,
+		Qtype:  0x0001,
+		Qclass: 0x0001,
+	}, nil
 }
-*/
 
 func main() {
 	conn, err := net.Dial("udp", "1.1.1.1:53")
