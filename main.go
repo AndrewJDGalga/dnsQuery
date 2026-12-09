@@ -1,6 +1,8 @@
 package main
 
 import (
+	"crypto/rand"
+	"encoding/binary"
 	"fmt"
 	"net"
 	"strings"
@@ -67,6 +69,14 @@ func encodeName(name string) ([]byte, error) {
 	}
 
 	return out, nil
+}
+
+func generateID() (uint16, error) {
+	var buf [2]byte
+	if _, err := rand.Read(buf[:]); err != nil {
+		return 0, err
+	}
+	return binary.BigEndian.Uint16(buf[:]), nil
 }
 
 // types? https://www.rfc-editor.org/info/rfc1035/#section-3.2.2
