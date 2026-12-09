@@ -104,3 +104,24 @@ func TestEncodeName(t *testing.T) {
 			})
 	}
 }
+
+func TestGenerateID_NoErr(t *testing.T) {
+	_, err := generateID()
+	if err != nil {
+		t.Errorf("generateID: failed to generate an ID due to %v", err)
+	}
+}
+
+func TestGenerateID_Unique(t *testing.T) {
+	genPool := make(map[uint16]bool)
+	for range 100 {
+		id, err := generateID()
+		if err != nil {
+			t.Errorf("generateID: unexpected error %v", err)
+		}
+		genPool[id] = true
+	}
+	if len(genPool) < 95 {
+		t.Errorf("generateID: subpar uniqueness > %d (less than 95)", len(genPool))
+	}
+}
